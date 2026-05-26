@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GreenVolt — Solar Energy Solutions</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #1565C0;
+      --blue-mid: #1976D2;
+      --blue-light: #E3F0FF;
+      --blue-accent: #42A5F5;
+      --white: #FFFFFF;
+      --off-white: #F7FAFF;
+      --text: #0D1B2A;
+      --text-muted: #546E8A;
+      --border: #D0E4F7;
+      --shadow: 0 4px 32px rgba(21,101,192,0.09);
+      --radius: 14px;
+      --transition: 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6vw;
+      height: 68px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow var(--transition);
+    }
+    nav.scrolled { box-shadow: 0 2px 24px rgba(21,101,192,0.10); }
+
+    .nav-logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--blue-accent); }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.2px;
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--blue); }
+
+    .nav-cta {
+      background: var(--blue);
+      color: var(--white) !important;
+      padding: 0.45rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 600 !important;
+      transition: background var(--transition) !important;
+    }
+    .nav-cta:hover { background: var(--blue-mid) !important; color: var(--white) !important; }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 100px 6vw 60px;
+      background: linear-gradient(135deg, #EBF4FF 0%, #F7FAFF 60%, #FFFFFF 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #home::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 520px; height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(66,165,245,0.13) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #home::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: 10%;
+      width: 340px; height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(21,101,192,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      max-width: 1140px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: var(--blue-light);
+      color: var(--blue);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      padding: 0.35rem 0.9rem;
+      border-radius: 100px;
+      margin-bottom: 1.4rem;
+      opacity: 0; animation: fadeUp 0.6s 0.1s forwards;
+    }
+    .hero-tag::before { content: '●'; font-size: 0.5rem; color: var(--blue-accent); }
+
+    .hero-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -1.5px;
+      color: var(--text);
+      margin-bottom: 1.2rem;
+      opacity: 0; animation: fadeUp 0.6s 0.2s forwards;
+    }
+    .hero-title em { color: var(--blue); font-style: normal; }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 440px;
+      margin-bottom: 2rem;
+      opacity: 0; animation: fadeUp 0.6s 0.32s forwards;
+    }
+
+    .hero-btns {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp 0.6s 0.44s forwards;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+      border: none;
+      padding: 0.75rem 1.8rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 4px 16px rgba(21,101,192,0.28);
+    }
+    .btn-primary:hover {
+      background: #0D47A1;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(21,101,192,0.38);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--blue);
+      border: 1.5px solid var(--blue);
+      padding: 0.73rem 1.8rem;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background var(--transition), color var(--transition);
+    }
+    .btn-outline:hover { background: var(--blue-light); }
+
+    .hero-visual {
+      opacity: 0; animation: fadeIn 0.8s 0.5s forwards;
+      display: flex; justify-content: center; align-items: center;
+    }
+
+    .hero-card-stack {
+      position: relative;
+      width: 340px; height: 340px;
+    }
+    .hc {
+      position: absolute;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+    .hc-main {
+      width: 260px; height: 260px;
+      top: 40px; left: 40px;
+      box-shadow: 0 20px 60px rgba(21,101,192,0.2);
+      background: linear-gradient(135deg, #1565C0, #42A5F5);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hc-main svg { width: 100px; opacity: 0.92; }
+    .hc-pill {
+      background: white;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 0.75rem 1.1rem;
+      border-radius: 12px;
+      display: flex; align-items: center; gap: 0.6rem;
+      white-space: nowrap;
+    }
+    .hc-pill-1 { bottom: 20px; left: -10px; animation: float 3.2s ease-in-out infinite; }
+    .hc-pill-2 { top: 10px; right: -10px; animation: float 3.8s ease-in-out infinite 0.6s; }
+    .hc-pill .dot { width: 8px; height: 8px; border-radius: 50%; background: #4CAF50; }
+    .hc-pill .dot.blue { background: var(--blue-accent); }
+    .hc-pill span { font-size: 0.78rem; font-weight: 600; color: var(--text); }
+
+    /* ── STATS ── */
+    .stats-bar {
+      background: var(--blue);
+      padding: 2rem 6vw;
+      display: flex;
+      justify-content: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.9rem; font-weight: 800;
+      color: var(--white);
+      display: block;
+    }
+    .stat-label { font-size: 0.82rem; color: rgba(255,255,255,0.7); font-weight: 500; margin-top: 2px; }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 90px 6vw; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 700;
+      letter-spacing: 1.8px; text-transform: uppercase;
+      color: var(--blue-accent);
+      margin-bottom: 0.6rem;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      color: var(--text);
+      margin-bottom: 0.7rem;
+    }
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 480px;
+      margin-bottom: 3rem;
+    }
+
+    /* ── PRODUCTS ── */
+    #products { background: var(--off-white); }
+    .products-header { max-width: 1140px; margin: 0 auto; }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.6rem;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .product-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    .product-card.visible {
+      animation: fadeUp 0.5s forwards;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(21,101,192,0.14);
+      border-color: var(--blue-accent);
+    }
+
+    .card-img {
+      width: 100%; height: 200px;
+      object-fit: cover;
+      display: block;
+      background: var(--blue-light);
+    }
+    .card-img-placeholder {
+      width: 100%; height: 200px;
+      background: linear-gradient(135deg, #E3F0FF, #BBDEFB);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card-img-placeholder svg { width: 64px; opacity: 0.5; }
+
+    .card-body { padding: 1.4rem; }
+    .card-category {
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 1.2px; text-transform: uppercase;
+      color: var(--blue-accent);
+      margin-bottom: 0.5rem;
+    }
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.15rem; font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+    .card-desc { font-size: 0.88rem; color: var(--text-muted); line-height: 1.55; margin-bottom: 1.1rem; }
+
+    .card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .card-price {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--blue);
+    }
+    .card-btn {
+      background: var(--blue-light);
+      color: var(--blue);
+      border: none;
+      padding: 0.45rem 1rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition);
+    }
+    .card-btn:hover { background: var(--blue); color: var(--white); }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 500;
+      background: rgba(13,27,42,0.55);
+      backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      padding: 1.5rem;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+    .modal {
+      background: var(--white);
+      border-radius: 20px;
+      width: 100%; max-width: 640px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: 0 32px 80px rgba(21,101,192,0.22);
+      transform: scale(0.93) translateY(20px);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .modal-overlay.open .modal { transform: scale(1) translateY(0); }
+
+    .modal-img {
+      width: 100%; height: 240px;
+      object-fit: cover;
+      border-radius: 20px 20px 0 0;
+      background: linear-gradient(135deg, #1565C0, #42A5F5);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .modal-img svg { width: 80px; opacity: 0.8; }
+
+    .modal-body { padding: 2rem; }
+    .modal-cat {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 1.4px;
+      text-transform: uppercase; color: var(--blue-accent);
+      margin-bottom: 0.5rem;
+    }
+    .modal-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.6rem; font-weight: 800;
+      letter-spacing: -0.5px; color: var(--text);
+      margin-bottom: 0.8rem;
+    }
+    .modal-desc { color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; margin-bottom: 1.6rem; }
+
+    .modal-specs {
+      background: var(--off-white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.2rem 1.4rem;
+      margin-bottom: 1.6rem;
+    }
+    .modal-specs-title {
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--text-muted);
+      margin-bottom: 0.9rem;
+    }
+    .spec-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+    .spec-row:last-child { border-bottom: none; }
+    .spec-key { color: var(--text-muted); }
+    .spec-val { font-weight: 600; color: var(--text); }
+
+    .modal-footer {
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .modal-price {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem; font-weight: 800; color: var(--blue);
+    }
+    .modal-close-btn {
+      position: absolute; top: 1rem; right: 1rem;
+      background: rgba(255,255,255,0.85);
+      border: none; cursor: pointer;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; color: var(--text);
+      transition: background var(--transition);
+      z-index: 10;
+    }
+    .modal-close-btn:hover { background: white; }
+    .modal-wrapper { position: relative; }
+
+    /* ── ABOUT ── */
+    #about { background: var(--white); }
+    .about-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+      max-width: 1140px; margin: 0 auto;
+    }
+    .about-features { display: flex; flex-direction: column; gap: 1.2rem; }
+    .about-feature {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 1.1rem 1.3rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .about-feature:hover { border-color: var(--blue-accent); box-shadow: var(--shadow); }
+    .feat-icon {
+      width: 40px; height: 40px; min-width: 40px;
+      background: var(--blue-light);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--blue); font-size: 1.1rem;
+    }
+    .feat-title { font-weight: 600; font-size: 0.95rem; color: var(--text); margin-bottom: 0.2rem; }
+    .feat-text { font-size: 0.85rem; color: var(--text-muted); }
+
+    .about-visual {
+      background: linear-gradient(145deg, var(--blue-light), #DCEEFB);
+      border-radius: 20px;
+      padding: 3rem 2rem;
+      display: flex; flex-direction: column; gap: 1rem;
+      border: 1px solid var(--border);
+    }
+    .about-stat-row { display: flex; gap: 1rem; }
+    .about-stat-box {
+      flex: 1;
+      background: var(--white);
+      border-radius: 12px;
+      padding: 1.2rem;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(21,101,192,0.07);
+    }
+    .about-stat-box .num {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.6rem; font-weight: 800;
+      color: var(--blue); display: block;
+    }
+    .about-stat-box .lbl { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--off-white); }
+    .contact-inner {
+      max-width: 700px; margin: 0 auto;
+    }
+    .contact-form {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+    .form-group label { font-size: 0.83rem; font-weight: 600; color: var(--text); }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0.7rem 1rem;
+      font-size: 0.9rem;
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--blue-accent);
+      box-shadow: 0 0 0 3px rgba(66,165,245,0.15);
+    }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+
+    .form-success {
+      display: none;
+      background: #E8F5E9;
+      border: 1px solid #A5D6A7;
+      color: #2E7D32;
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-top: 1rem;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .form-success.show { display: flex; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--text);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 2rem 6vw;
+      font-size: 0.85rem;
+    }
+    footer strong { color: var(--white); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-8px); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero-visual { display: none; }
+      .about-inner { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .stats-bar { gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">Green<span>Volt</span></a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-tag">Clean Energy Solutions</div>
+      <h1 class="hero-title">Power your home with <em>solar energy</em></h1>
+      <p class="hero-sub">Explore our range of high-efficiency solar panels, smart battery storage, and advanced inverters — built for modern living.</p>
+      <div class="hero-btns">
+        <a href="#products" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Explore Products
+        </a>
+        <a href="#about" class="btn-outline">Learn More</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-card-stack">
+        <div class="hc hc-main">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="30" width="80" height="50" rx="4" stroke="white" stroke-width="3" fill="none"/>
+            <line x1="10" y1="50" x2="90" y2="50" stroke="white" stroke-width="2"/>
+            <line x1="10" y1="62" x2="90" y2="62" stroke="white" stroke-width="2"/>
+            <line x1="37" y1="30" x2="37" y2="80" stroke="white" stroke-width="2"/>
+            <line x1="63" y1="30" x2="63" y2="80" stroke="white" stroke-width="2"/>
+            <line x1="37" y1="22" x2="63" y2="22" stroke="white" stroke-width="2"/>
+            <line x1="37" y1="22" x2="37" y2="30" stroke="white" stroke-width="2"/>
+            <line x1="63" y1="22" x2="63" y2="30" stroke="white" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="hc hc-pill hc-pill-1">
+          <div class="dot"></div>
+          <span>System Active</span>
+        </div>
+        <div class="hc hc-pill hc-pill-2">
+          <div class="dot blue"></div>
+          <span>4.2 kW Output</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item"><span class="stat-num">500+</span><span class="stat-label">Installations</span></div>
+  <div class="stat-item"><span class="stat-num">98%</span><span class="stat-label">Customer Satisfaction</span></div>
+  <div class="stat-item"><span class="stat-num">15yr</span><span class="stat-label">Product Warranty</span></div>
+  <div class="stat-item"><span class="stat-num">24/7</span><span class="stat-label">Support</span></div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="products-header">
+    <p class="section-label">What We Offer</p>
+    <h2 class="section-title">Our Product Range</h2>
+    <p class="section-sub">Click any product to view detailed specifications and pricing.</p>
+  </div>
+  <div class="products-grid" id="productsGrid">
+
+    <div class="product-card" onclick="openModal(0)">
+      <div class="card-img-placeholder">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="24" width="64" height="40" rx="3" stroke="#1565C0" stroke-width="2.5" fill="none"/>
+          <line x1="8" y1="40" x2="72" y2="40" stroke="#1565C0" stroke-width="2"/>
+          <line x1="8" y1="50" x2="72" y2="50" stroke="#1565C0" stroke-width="2"/>
+          <line x1="29" y1="24" x2="29" y2="64" stroke="#1565C0" stroke-width="2"/>
+          <line x1="51" y1="24" x2="51" y2="64" stroke="#1565C0" stroke-width="2"/>
+          <line x1="29" y1="16" x2="51" y2="16" stroke="#42A5F5" stroke-width="2"/>
+          <line x1="29" y1="16" x2="29" y2="24" stroke="#42A5F5" stroke-width="2"/>
+          <line x1="51" y1="16" x2="51" y2="24" stroke="#42A5F5" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-category">Solar Energy</div>
+        <div class="card-title">Monocrystalline Solar Panel</div>
+        <div class="card-desc">High-efficiency 400W panel with 22% conversion rate. Ideal for residential rooftops.</div>
+        <div class="card-footer">
+          <span class="card-price">₹18,500</span>
+          <button class="card-btn">View Details</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" onclick="openModal(1)">
+      <div class="card-img-placeholder">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="12" width="40" height="60" rx="6" stroke="#1565C0" stroke-width="2.5" fill="none"/>
+          <rect x="30" y="8" width="20" height="6" rx="2" stroke="#42A5F5" stroke-width="2" fill="none"/>
+          <line x1="28" y1="32" x2="52" y2="32" stroke="#1565C0" stroke-width="2"/>
+          <line x1="28" y1="44" x2="52" y2="44" stroke="#1565C0" stroke-width="2"/>
+          <line x1="28" y1="56" x2="52" y2="56" stroke="#1565C0" stroke-width="2"/>
+          <circle cx="40" cy="22" r="4" stroke="#42A5F5" stroke-width="2" fill="none"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-category">Energy Storage</div>
+        <div class="card-title">Lithium Battery Storage</div>
+        <div class="card-desc">10kWh smart battery with real-time monitoring. Stores excess solar energy for night use.</div>
+        <div class="card-footer">
+          <span class="card-price">₹64,000</span>
+          <button class="card-btn">View Details</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" onclick="openModal(2)">
+      <div class="card-img-placeholder">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="20" width="52" height="40" rx="5" stroke="#1565C0" stroke-width="2.5" fill="none"/>
+          <circle cx="40" cy="40" r="10" stroke="#42A5F5" stroke-width="2" fill="none"/>
+          <line x1="40" y1="20" x2="40" y2="30" stroke="#1565C0" stroke-width="2"/>
+          <line x1="40" y1="50" x2="40" y2="60" stroke="#1565C0" stroke-width="2"/>
+          <line x1="14" y1="40" x2="30" y2="40" stroke="#1565C0" stroke-width="2"/>
+          <line x1="50" y1="40" x2="66" y2="40" stroke="#1565C0" stroke-width="2"/>
+          <circle cx="40" cy="40" r="4" fill="#1565C0"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-category">Power Conversion</div>
+        <div class="card-title">Smart Hybrid Inverter</div>
+        <div class="card-desc">5kW hybrid inverter with grid-tie support, auto-switching, and mobile app control.</div>
+        <div class="card-footer">
+          <span class="card-price">₹22,000</span>
+          <button class="card-btn">View Details</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" onclick="openModal(3)">
+      <div class="card-img-placeholder">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M40 12 L62 28 L62 52 L40 68 L18 52 L18 28 Z" stroke="#1565C0" stroke-width="2.5" fill="none"/>
+          <circle cx="40" cy="40" r="12" stroke="#42A5F5" stroke-width="2" fill="none"/>
+          <line x1="40" y1="28" x2="40" y2="22" stroke="#42A5F5" stroke-width="2"/>
+          <line x1="40" y1="52" x2="40" y2="58" stroke="#42A5F5" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-category">Monitoring</div>
+        <div class="card-title">Solar Monitoring System</div>
+        <div class="card-desc">Real-time dashboard to track energy generation, consumption, and system health from your phone.</div>
+        <div class="card-footer">
+          <span class="card-price">₹8,500</span>
+          <button class="card-btn">View Details</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" onclick="openModal(4)">
+      <div class="card-img-placeholder">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="28" width="60" height="36" rx="4" stroke="#1565C0" stroke-width="2.5" fill="none"/>
+          <line x1="10" y1="42" x2="70" y2="42" stroke="#1565C0" stroke-width="2"/>
+          <line x1="32" y1="28" x2="32" y2="64" stroke="#1565C0" stroke-width="2"/>
+          <line x1="54" y1="28" x2="54" y2="64" stroke="#1565C0" stroke-width="2"/>
+          <line x1="32" y1="20" x2="54" y2="20" stroke="#42A5F5" stroke-width="2.5"/>
+          <line x1="32" y1="20" x2="32" y2="28" stroke="#42A5F5" stroke-width="2"/>
+          <line x1="54" y1="20" x2="54" y2="28" stroke="#42A5F5" stroke-width="2"/>
+          <circle cx="25" cy="35" r="3" fill="#42A5F5"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-category">Solar Energy</div>
+        <div class="card-title">Bifacial Solar Panel</div>
+        <div class="card-desc">Dual-sided 450W panel capturing reflected light from both surfaces. Up to 30% more output.</div>
+        <div class="card-footer">
+          <span class="card-price">₹24,000</span>
+          <button class="card-btn">View Details</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card" onclick="openModal(5)">
+      <div class="card-img-placeholder">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="16" y="16" width="48" height="48" rx="8" stroke="#1565C0" stroke-width="2.5" fill="none"/>
+          <path d="M28 40 L36 48 L52 32" stroke="#42A5F5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-category">Installation</div>
+        <div class="card-title">Complete Installation Kit</div>
+        <div class="card-desc">Everything needed for a standard 3kW system — mounting frames, cables, connectors, and manual.</div>
+        <div class="card-footer">
+          <span class="card-price">₹12,000</span>
+          <button class="card-btn">View Details</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div>
+      <p class="section-label">Who We Are</p>
+      <h2 class="section-title">Committed to clean, reliable energy</h2>
+      <p class="section-sub">GreenVolt has been helping homes and businesses transition to solar power since 2015. We combine quality products with expert installation and lifetime support.</p>
+      <div class="about-features">
+        <div class="about-feature">
+          <div class="feat-icon">⚡</div>
+          <div>
+            <div class="feat-title">High Efficiency</div>
+            <div class="feat-text">Our panels use the latest monocrystalline technology for maximum output even on cloudy days.</div>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="feat-icon">🔧</div>
+          <div>
+            <div class="feat-title">Expert Installation</div>
+            <div class="feat-text">Certified engineers handle every installation — from site survey to final testing.</div>
+          </div>
+        </div>
+        <div class="about-feature">
+          <div class="feat-icon">📱</div>
+          <div>
+            <div class="feat-title">Smart Monitoring</div>
+            <div class="feat-text">Track your energy in real time via our mobile app and get alerts for any issues.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="about-stat-row">
+        <div class="about-stat-box"><span class="num">500+</span><span class="lbl">Happy Customers</span></div>
+        <div class="about-stat-box"><span class="num">2.4MW</span><span class="lbl">Total Installed</span></div>
+      </div>
+      <div class="about-stat-row">
+        <div class="about-stat-box"><span class="num">15yr</span><span class="lbl">Warranty</span></div>
+        <div class="about-stat-box"><span class="num">9yr+</span><span class="lbl">In Business</span></div>
+      </div>
+      <div style="background:white;border-radius:12px;padding:1.2rem 1.4rem;box-shadow:0 2px 12px rgba(21,101,192,0.07);">
+        <div style="font-size:0.78rem;color:var(--text-muted);font-weight:600;margin-bottom:0.5rem;">Average Monthly Savings</div>
+        <div style="font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;color:var(--blue);">₹3,200 <span style="font-size:0.9rem;color:#4CAF50;font-family:'DM Sans',sans-serif;font-weight:600;">↑ per household</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <p class="section-label" style="text-align:center">Get In Touch</p>
+    <h2 class="section-title" style="text-align:center">Request a Free Quote</h2>
+    <p class="section-sub" style="text-align:center;margin:0 auto 2rem;">Tell us about your energy needs and we'll get back to you within 24 hours.</p>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">First Name</label>
+          <input type="text" id="fname" placeholder="Ravi" />
+        </div>
+        <div class="form-group">
+          <label for="lname">Last Name</label>
+          <input type="text" id="lname" placeholder="Kumar" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="ravi@example.com" />
+      </div>
+      <div class="form-group">
+        <label for="interest">I'm interested in</label>
+        <select id="interest">
+          <option value="">Select a product category</option>
+          <option>Solar Panels</option>
+          <option>Battery Storage</option>
+          <option>Inverters</option>
+          <option>Complete System</option>
+          <option>Monitoring System</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Tell us about your property and energy goals..."></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%;justify-content:center;" onclick="handleSubmit()">
+        Send Message
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <div class="form-success" id="formSuccess">
+        ✅ &nbsp; Thank you! We'll get back to you within 24 hours.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <strong>GreenVolt</strong>. All Rights Reserved. &nbsp;·&nbsp; Clean Energy for a Better Tomorrow.</p>
+</footer>
+
+<!-- MODAL OVERLAY -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal-wrapper">
+    <button class="modal-close-btn" onclick="closeModalBtn()">✕</button>
+    <div class="modal" id="modalBox">
+      <div class="modal-img" id="modalImg"></div>
+      <div class="modal-body">
+        <div class="modal-cat" id="modalCat"></div>
+        <div class="modal-title" id="modalTitle"></div>
+        <div class="modal-desc" id="modalDesc"></div>
+        <div class="modal-specs">
+          <div class="modal-specs-title">Specifications</div>
+          <div id="modalSpecs"></div>
+        </div>
+        <div class="modal-footer">
+          <div class="modal-price" id="modalPrice"></div>
+          <button class="btn-primary" onclick="closeModalBtn()">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // NAV scroll effect
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // Scroll reveal for product cards
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 100);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.product-card').forEach(c => observer.observe(c));
+
+  // Product data
+  const products = [
+    {
+      cat: "Solar Energy",
+      title: "Monocrystalline Solar Panel",
+      desc: "Our flagship 400W monocrystalline panel delivers industry-leading 22% efficiency. Engineered with PERC cell technology and anti-reflective glass coating, it performs consistently even in low-light conditions. Built to withstand hail, high winds, and extreme temperatures.",
+      price: "₹18,500",
+      specs: [
+        ["Power Output", "400W"],
+        ["Efficiency", "22%"],
+        ["Cell Type", "Monocrystalline PERC"],
+        ["Warranty", "25 years"],
+        ["Dimensions", "1755 × 1038 × 35 mm"],
+        ["Weight", "19.5 kg"]
+      ]
+    },
+    {
+      cat: "Energy Storage",
+      title: "Lithium Battery Storage",
+      desc: "A 10kWh smart lithium iron phosphate (LiFePO4) battery system with integrated BMS, real-time app monitoring, and over 6000 charge cycles. Safely store excess solar energy and power your home through the night or during outages.",
+      price: "₹64,000",
+      specs: [
+        ["Capacity", "10 kWh"],
+        ["Chemistry", "LiFePO4"],
+        ["Cycle Life", "6000+ cycles"],
+        ["Round-trip Efficiency", "96%"],
+        ["Warranty", "10 years"],
+        ["Monitoring", "Mobile App + Web"]
+      ]
+    },
+    {
+      cat: "Power Conversion",
+      title: "Smart Hybrid Inverter",
+      desc: "A 5kW hybrid inverter that seamlessly manages solar input, battery charging, and grid connection. Features built-in Wi-Fi for remote monitoring, auto grid-tie switching, and protection against overload, short circuit, and overtemperature.",
+      price: "₹22,000",
+      specs: [
+        ["Rated Power", "5 kW"],
+        ["Type", "Hybrid (Grid-tie + Off-grid)"],
+        ["Efficiency", "97.5%"],
+        ["MPPT Channels", "2"],
+        ["Display", "LED + Mobile App"],
+        ["Warranty", "5 years"]
+      ]
+    },
+    {
+      cat: "Monitoring",
+      title: "Solar Monitoring System",
+      desc: "A compact WiFi-enabled monitoring device that connects to your inverter and battery to provide granular real-time data. Track daily generation, consumption trends, CO₂ savings, and receive instant alerts on your smartphone.",
+      price: "₹8,500",
+      specs: [
+        ["Connectivity", "Wi-Fi 2.4GHz"],
+        ["Data Refresh", "Every 5 minutes"],
+        ["Compatibility", "All major inverters"],
+        ["App Support", "Android & iOS"],
+        ["Data History", "5 years cloud storage"],
+        ["Warranty", "2 years"]
+      ]
+    },
+    {
+      cat: "Solar Energy",
+      title: "Bifacial Solar Panel",
+      desc: "Our premium 450W bifacial panel captures sunlight from both front and rear surfaces, boosting energy yield by up to 30% compared to standard panels. Ideal for ground-mount and flat-roof installations where light can reflect off the ground.",
+      price: "₹24,000",
+      specs: [
+        ["Power Output", "450W (front) + up to 30% rear gain"],
+        ["Cell Type", "Bifacial Monocrystalline"],
+        ["Efficiency", "23.5%"],
+        ["Frame", "Dual glass, frameless"],
+        ["Warranty", "30 years"],
+        ["Weight", "22 kg"]
+      ]
+    },
+    {
+      cat: "Installation",
+      title: "Complete Installation Kit",
+      desc: "Everything required for a standard 3kW residential rooftop installation. Includes heavy-duty aluminum mounting rails, roof anchors, cable trays, MC4 connectors, 20m DC cable, earthing kit, and a step-by-step installation manual.",
+      price: "₹12,000",
+      specs: [
+        ["Suitable For", "Up to 3 kW system"],
+        ["Mounting Type", "Roof / Ground"],
+        ["Rail Material", "Anodized Aluminum"],
+        ["Cable Included", "20 metres, 6mm²"],
+        ["Connectors", "MC4 weatherproof"],
+        ["Warranty", "10 years (structure)"]
+      ]
+    }
+  ];
+
+  const svgIcons = [
+    `<svg viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg" width="80"><rect x="8" y="20" width="104" height="50" rx="4" stroke="white" stroke-width="3" fill="none"/><line x1="8" y1="40" x2="112" y2="40" stroke="white" stroke-width="2"/><line x1="8" y1="55" x2="112" y2="55" stroke="white" stroke-width="2"/><line x1="46" y1="20" x2="46" y2="70" stroke="white" stroke-width="2"/><line x1="80" y1="20" x2="80" y2="70" stroke="white" stroke-width="2"/></svg>`,
+    `<svg viewBox="0 0 80 100" fill="none" xmlns="http://www.w3.org/2000/svg" width="60"><rect x="14" y="10" width="52" height="80" rx="8" stroke="white" stroke-width="3" fill="none"/><rect x="28" y="4" width="24" height="8" rx="2" stroke="white" stroke-width="2" fill="none"/><line x1="22" y1="38" x2="58" y2="38" stroke="white" stroke-width="2"/><line x1="22" y1="54" x2="58" y2="54" stroke="white" stroke-width="2"/></svg>`,
+    `<svg viewBox="0 0 100 80" fill="none" xmlns="http://www.w3.org/2000/svg" width="70"><rect x="10" y="14" width="80" height="52" rx="6" stroke="white" stroke-width="3" fill="none"/><circle cx="50" cy="40" r="14" stroke="white" stroke-width="2.5" fill="none"/><circle cx="50" cy="40" r="5" fill="white"/></svg>`,
+    `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" width="70"><path d="M50 10 L80 28 L80 62 L50 80 L20 62 L20 28 Z" stroke="white" stroke-width="3" fill="none"/><circle cx="50" cy="45" r="14" stroke="white" stroke-width="2.5" fill="none"/></svg>`,
+    `<svg viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg" width="80"><rect x="8" y="22" width="104" height="46" rx="4" stroke="white" stroke-width="3" fill="none"/><line x1="8" y1="42" x2="112" y2="42" stroke="white" stroke-width="2"/><line x1="46" y1="22" x2="46" y2="68" stroke="white" stroke-width="2"/><line x1="80" y1="22" x2="80" y2="68" stroke="white" stroke-width="2"/><line x1="46" y1="12" x2="80" y2="12" stroke="rgba(255,255,255,0.7)" stroke-width="2.5"/></svg>`,
+    `<svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" width="60"><rect x="10" y="10" width="60" height="60" rx="10" stroke="white" stroke-width="3" fill="none"/><path d="M26 40 L36 50 L54 30" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+  ];
+
+  function openModal(idx) {
+    const p = products[idx];
+    document.getElementById('modalCat').textContent = p.cat;
+    document.getElementById('modalTitle').textContent = p.title;
+    document.getElementById('modalDesc').textContent = p.desc;
+    document.getElementById('modalPrice').textContent = p.price;
+    document.getElementById('modalImg').innerHTML = svgIcons[idx];
+    document.getElementById('modalImg').style.cssText = 'width:100%;height:220px;background:linear-gradient(135deg,#1565C0,#42A5F5);border-radius:20px 20px 0 0;display:flex;align-items:center;justify-content:center;';
+    const specsHtml = p.specs.map(s =>
+      `<div class="spec-row"><span class="spec-key">${s[0]}</span><span class="spec-val">${s[1]}</span></div>`
+    ).join('');
+    document.getElementById('modalSpecs').innerHTML = specsHtml;
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModalBtn();
+  }
+  function closeModalBtn() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalBtn(); });
+
+  function handleSubmit() {
+    const fname = document.getElementById('fname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    if (!fname || !email) {
+      alert('Please fill in at least your name and email.');
+      return;
+    }
+    const s = document.getElementById('formSuccess');
+    s.classList.add('show');
+    setTimeout(() => s.classList.remove('show'), 5000);
+    ['fname','lname','email','message'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('interest').selectedIndex = 0;
+  }
+</script>
+</body>
+</html>
